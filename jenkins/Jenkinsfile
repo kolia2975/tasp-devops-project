@@ -1,0 +1,54 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+    }
+
+    stages {
+        stage('Checkout from GitHub via SSH') {
+            steps {
+                git branch: 'main',
+                    credentialsId: 'github-ssh',
+                    url: 'git@github.com:kolia2975/tasp-devops-project.git'
+                sh '''
+                    echo "Checked out commit:"
+                    git log -1 --oneline
+                    echo "Files in repository:"
+                    ls -la
+                '''
+            }
+        }
+
+        stage('Validate project') {
+            steps {
+                sh '''
+                    test -f index.html
+                    grep -q "TASP DevOps Lab" index.html
+                    echo "index.html OK ($(wc -c < index.html) bytes)"
+                '''
+            }
+        }
+
+        stage('Deploy to lab-vm1 and lab-vm2') {
+            steps {
+                withCredentials([sshUserPrivateKey(credentialsId: 'jenkins-deploy-ssh', keyFileVariable: 'SSH_KEY', usernameVariable: 'SSH_USER')]) {
+                    sh '''
+                        set -e
+                        for PORT in 2222 2223; do
+                            scp -i "$SSH_KEY" -P "$PORT" \
+                                -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+                                index.html "$SSH_USER"@10.0.2.2:/opt/tasp-lab/site/index.html
+                        done
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: index.html cloned from GitHub via SSH and deployed to both HAProxy backends'
+        }
+    }
+}

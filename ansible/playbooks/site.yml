@@ -1,0 +1,81 @@
+---
+- name: Configure web backends (TASP DevOps lab, practical tasks 6 and 8)
+  hosts: web
+  become: true
+  gather_facts: true
+
+  vars:
+    lab_dir: /opt/tasp-lab
+    site_dir: "{{ lab_dir }}/site"
+    backend_image: nginx:1.27-alpine
+
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - htop
+          - jq
+          - tree
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create lab directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ lab_dir }}"
+        - "{{ site_dir }}"
+
+    - name: Deploy backend index.html from Jinja2 template
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{ site_dir }}/index.html"
+        mode: "0644"
+
+    - name: Write Ansible info file
+      ansible.builtin.copy:
+        dest: "{{ lab_dir }}/info.txt"
+        mode: "0644"
+        content: |
+          Managed by: Ansible playbook (site.yml)
+          Inventory host: {{ inventory_hostname }}
+          Real hostname: {{ ansible_hostname }}
+          OS: {{ ansible_distribution }} {{ ansible_distribution_version }}
+          Kernel: {{ ansible_kernel }}
+          Backend container: web-backend ({{ backend_image }})
+
+    - name: Create student user
+      ansible.builtin.user:
+        name: student
+        shell: /bin/bash
+        state: present
+
+    - name: Set /etc/motd
+      ansible.builtin.copy:
+        dest: /etc/motd
+        mode: "0644"
+        content: "TASP DevOps lab - {{ inventory_hostname }} managed by Ansible (playbook site.yml)\n"
+
+    - name: Ensure Docker service is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Check whether web-backend container already exists
+      ansible.builtin.command: docker inspect web-backend
+      register: backend_check
+      changed_when: false
+      failed_when: false
+
+    - name: Run web-backend container from Docker Hub
+      ansible.builtin.command: >-
+        docker run -d --name web-backend --restart unless-stopped
+        -p 80:80
+        -v {{ site_dir }}:/usr/share/nginx/html:ro
+        {{ backend_image }}
+      when: backend_check.rc != 0

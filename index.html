@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>TASP DevOps Lab — Jenkins deploy</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#0f172a; color:#e2e8f0; display:flex; min-height:100vh; margin:0; align-items:center; justify-content:center; }
+    .card { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:2.5rem 3rem; max-width:720px; box-shadow:0 20px 50px rgba(0,0,0,.4); }
+    h1 { margin-top:0; color:#38bdf8; }
+    code { background:#0f172a; padding:.15rem .4rem; border-radius:6px; color:#fbbf24; }
+    ul { line-height:1.8; }
+    .badge { display:inline-block; background:#16a34a; color:#fff; border-radius:999px; padding:.25rem .8rem; font-size:.85rem; margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Deployed by Jenkins CI</span>
+    <h1>TASP DevOps Lab</h1>
+    <p>Цю сторінку розгорнуто з репозиторію <code>kolia2975/tasp-devops-project</code> на GitHub.</p>
+    <ul>
+      <li>Jenkins у Docker на <strong>lab-control</strong></li>
+      <li>Клонування репозиторію по <strong>SSH-ключу</strong></li>
+      <li>Доставка на обидва бекенди через <code>scp</code> (lab-vm1, lab-vm2)</li>
+      <li>Балансування трафіку через <strong>HAProxy</strong> у Docker</li>
+    </ul>
+    <p>Практичні завдання 1–8 · ТАСП</p>
+  </div>
+</body>
+</html>

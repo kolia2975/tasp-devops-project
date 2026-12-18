@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>TASP DevOps — custom Docker image v1</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+           background:linear-gradient(135deg,#1d4ed8,#7e22ce); color:#fff; }
+    .card { background:rgba(15,23,42,.82); border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:2.5rem 3rem; max-width:760px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    h1 { margin-top:0; color:#93c5fd; }
+    code { background:#020617; color:#fbbf24; padding:.15rem .45rem; border-radius:6px; }
+    .tag { display:inline-block; background:#22c55e; color:#052e16; font-weight:700; border-radius:999px; padding:.25rem .85rem; font-size:.85rem; margin-bottom:1rem; }
+    li { line-height:1.9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="tag">CUSTOM DOCKER IMAGE · v1</span>
+    <h1>tasp-devops-webapp</h1>
+    <p>Цей образ зібрано з <code>Dockerfile</code> і опубліковано на Docker Hub:</p>
+    <p><code>kolia2975/tasp-devops-webapp:v1</code> · <code>kolia2975/tasp-devops-webapp:latest</code></p>
+    <ul>
+      <li>Базовий образ: <code>nginx:1.27-alpine</code></li>
+      <li>Health-check: <code>GET /health</code> → <code>200 OK</code></li>
+      <li>Версія: <code>GET /version</code></li>
+      <li>Практичне завдання 5 (власний образ → DockerHub)</li>
+    </ul>
+  </div>
+</body>
+</html>
