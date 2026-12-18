@@ -29,6 +29,7 @@
       loop:
         - "{{ lab_dir }}"
         - "{{ site_dir }}"
+        - "{{ site_dir }}/jenkins"
 
     - name: Deploy backend index.html from Jinja2 template
       ansible.builtin.template:

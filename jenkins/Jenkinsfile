@@ -38,7 +38,7 @@ pipeline {
                         for PORT in 2222 2223; do
                             scp -i "$SSH_KEY" -P "$PORT" \
                                 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-                                index.html "$SSH_USER"@10.0.2.2:/opt/tasp-lab/site/index.html
+                                index.html "$SSH_USER"@10.0.2.2:/opt/tasp-lab/site/jenkins/index.html
                         done
                     '''
                 }
